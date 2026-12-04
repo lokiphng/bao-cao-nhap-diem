@@ -50,22 +50,6 @@ jobs:
           CLEARNING_APPS_SCRIPT_TOKEN: ${{ secrets.CLEARNING_APPS_SCRIPT_TOKEN }}
         run: node scripts/scrape-clearning.js
 
-      - name: Gửi email thông báo chạy THẤT BẠI
-        if: failure()
-        uses: dawidd6/action-send-mail@v3
-        with:
-          server_address: smtp.gmail.com
-          server_port: 465
-          username: ${{ secrets.MAIL_USERNAME }}
-          password: ${{ secrets.MAIL_PASSWORD }}
-          from: c-Learning Dashboard Bot
-          to: ${{ secrets.MAIL_TO }}
-          subject: "❌ c-Learning Dashboard chạy THẤT BẠI"
-          body: |
-            Workflow "Scrape c-Learning data (real-time)" vừa chạy bị lỗi, cần kiểm tra.
-
-            Xem log chi tiết tại: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-
       - name: Upload ảnh/HTML debug nếu đăng nhập LMS thất bại
         if: failure()
         uses: actions/upload-artifact@v4
@@ -73,20 +57,3 @@ jobs:
           name: debug-clearning
           path: debug/
           if-no-files-found: ignore
-
-      - name: Gửi email thông báo chạy thành công
-        if: success()
-        uses: dawidd6/action-send-mail@v3
-        with:
-          server_address: smtp.gmail.com
-          server_port: 465
-          username: ${{ secrets.MAIL_USERNAME }}
-          password: ${{ secrets.MAIL_PASSWORD }}
-          from: c-Learning Dashboard Bot
-          to: ${{ secrets.MAIL_TO }}
-          subject: "✅ c-Learning Dashboard đã cập nhật thành công"
-          body: |
-            Workflow "Scrape c-Learning data (real-time)" vừa chạy xong thành công.
-
-            Xem dashboard tại: https://scotsenglish.github.io/thong-ke-diem-c-Learning/
-            Chi tiết log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
